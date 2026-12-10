@@ -1,17 +1,20 @@
 def parse_duration(text:str)  :
-    clean_text = text.strip()
-    if clean_text.endswith('ms') :
-        clean_text = clean_text.removesuffix('ms')
-        clean_text = clean_text*1
+    clean_text = text.lower().strip()
+    if (clean_text.endswith('ms')) :
+        number = clean_text.removesuffix('ms')
+        if not number.isdigit():
+            raise ValueError(f"invalid duration: {text!r}")
     elif( clean_text.endswith('s')):
-        clean_text = clean_text.removesuffix('s')
-        clean_text = (float(clean_text)*1000)
-        print(clean_text)
+        number = clean_text.removesuffix('s')
+        if not number.replace(".", "", 1).isdigit():
+            raise ValueError(f"invalid duration: {text!r}")
+        number = (float(number)*1000)
+        if not number.is_integer():
+            raise ValueError('Not an integer')
     else:
         raise ValueError('no valid unit')
-    if int(clean_text) < 0:
-        raise ValueError('It contains a negative number')          
-    return int(clean_text)
+    number = int(float(number))
+    return number
 
 
 
@@ -22,7 +25,7 @@ assert parse_duration("  300ms  ") == 300
 assert parse_duration("0ms") == 0
 
 
-for bad in ["abc", "", "ms", "5", "-3s", "2 seconds"]:
+for bad in ["1_000ms", "2.5ms", "ms", "5", "-3s", "2 seconds",'1e3ms']:
     try:
         parse_duration(bad)
         assert False, f"should have raised for {bad!r}"
