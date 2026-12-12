@@ -7,7 +7,7 @@ def load_int(name: str, env: dict) -> int:
        value = env[name]
        
     except KeyError as err:
-     raise ConfigError(f'{name} is not set')
+     raise ConfigError(f'{name} is not set') from err
     try:
        value = int(value)
        return value
