@@ -13,10 +13,10 @@ If any setting is invalid, it raises ConfigError at startup(when? before or duri
 
 ## Interface
 - `load_config(env: dict) -> Config`
-- Raises: ConfigError___
+- Raises: ConfigError
 
 ## Decision 1: one error or all errors?
-- **Decision:** _All Error__
+- **Decision:** Rejected All Errors/To save the cost and time 
 - **Rejected:** _If Any error comes reject it__
 - **Why:** _single error can also be a flag to raise__
 
@@ -26,4 +26,3 @@ If any setting is invalid, it raises ConfigError at startup(when? before or duri
 3. test_load_config_invalid_datatypes
 4. test_load_config_invalid_range
 5. test_load_config_invalid_error_messages
-6. ___
