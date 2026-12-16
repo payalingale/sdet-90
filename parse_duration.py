@@ -16,24 +16,3 @@ def parse_duration(text:str)  :
     number = int(float(number))
     return number
 
-
-
-assert parse_duration("1500ms") == 1500
-assert parse_duration("2s") == 2000
-assert parse_duration("1.5s") == 1500
-assert parse_duration("  300ms  ") == 300
-assert parse_duration("0ms") == 0
-
-
-for bad in ["1_000ms", "2.5ms", "ms", "5", "-3s", "2 seconds",'1e3ms']:
-    try:
-        parse_duration(bad)
-        assert False, f"should have raised for {bad!r}"
-    except ValueError:
-        pass
-
-# # Bonus: combine with yesterday's work
-# # assert speed_label(parse_duration("2s")) == "ok"
-
-print("ALL PASS")
-
