@@ -16,3 +16,6 @@ def test_load_config_reports_all_errors():
         load_config({"DEFAULT_TIMEOUT": "99s", "RETRIES": "9"})
     message = str(excinfo.value)
     assert "DEFAULT_TIMEOUT" in message and "RETRIES" in message
+
+def test_config_fixture_loads(config):
+    assert isinstance(config,Config)

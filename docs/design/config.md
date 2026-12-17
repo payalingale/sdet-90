@@ -9,7 +9,7 @@ If any setting is invalid, it raises ConfigError at startup(when? before or duri
 | Setting         | Type     | If missing          | Valid range |
 |-----------------|----------|---------------------|-------------|
 | DEFAULT_TIMEOUT | duration | Take default values[20s] |               20s to 50s  |
-| RETRIES         | int      | take default value[2] |                0 to 3  |
+| RETRIES         | int      | take default value[0] |                0 to 3  |
 
 ## Interface
 - `load_config(env: dict) -> Config`
